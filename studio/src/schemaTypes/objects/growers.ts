@@ -47,6 +47,12 @@ export const growers = defineBlock({
               type: 'string',
               description: 'Shown across the foot of the image, e.g. "On Land Bank Land".',
             }),
+            defineField({
+              name: 'link',
+              title: 'Link',
+              type: 'link',
+              description: "Optional. When set, the grower's card links to it.",
+            }),
           ],
           preview: {
             select: {title: 'name', subtitle: 'tag', media: 'image'},
