@@ -12,7 +12,7 @@
       "Edit",
       "Glob",
       "Grep",
-      "Bash(curl *)",
+      "Bash(curl *)"
     ],
     "deny": [
       "Bash(rm -rf *)",
