@@ -469,6 +469,7 @@ export type Growers = {
     name: string
     image: GrowerImage
     tag?: string
+    link?: Link
     _type: 'grower'
     _key: string
   }>
@@ -1500,6 +1501,8 @@ export type ProjectSettings = {
   fitToBoundaries?: boolean
   defaultCenter?: Geopoint
   defaultZoom?: number
+  singleEyebrow?: string
+  archiveLink?: Link
   hideMap?: boolean
   faqs?: {
     eyebrow?: string

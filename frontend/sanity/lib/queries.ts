@@ -588,7 +588,8 @@ const pageBuilderFields = /* groq */ `
         _key,
         name,
         tag,
-        image
+        image,
+        ${linkFields}
       }
     },
     _type == "propertiesPreview" => {

@@ -3,8 +3,11 @@
 import {type CSSProperties, useState} from 'react'
 
 import BlockImage from '@/components/blocks/BlockImage'
+import {CARD_GROUP, CARD_IMAGE_ZOOM, CARD_TITLE_LINK} from '@/components/cards/cardInteraction'
+import ResolvedLink from '@/components/ResolvedLink'
 import Tag from '@/components/ui/Tag'
-import type {ExtractPageBuilderType} from '@/sanity/lib/types'
+import type {DereferencedLink, ExtractPageBuilderType} from '@/sanity/lib/types'
+import {linkResolver} from '@/sanity/lib/utils'
 
 type Grower = NonNullable<ExtractPageBuilderType<'growers'>['growers']>[number] & {name: string}
 
@@ -13,6 +16,38 @@ const PAGE_SIZE = 6
 
 /** Cards that come in after "View more growers" are offset by this much, so a batch cascades. */
 const REVEAL_STEP_MS = 70
+
+/** A grower's image, tag and name. The whole card is one link when the grower has one that resolves. */
+function GrowerCard({grower}: {grower: Grower}) {
+  const href = linkResolver(grower.link as DereferencedLink | undefined)
+  const card = (
+    <>
+      <div className="relative flex h-[375px] w-full flex-col items-center justify-end overflow-clip rounded">
+        <BlockImage
+          image={grower.image}
+          width={1000}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          fill
+          className={`absolute inset-0 size-full object-cover${href ? ` ${CARD_IMAGE_ZOOM}` : ''}`}
+        />
+        {grower.tag && <Tag label={grower.tag} rounded={false} className="relative w-full" />}
+      </div>
+      <p
+        className={`w-full text-center text-headline-sm leading-[1.2] tracking-normal${href ? ` ${CARD_TITLE_LINK}` : ''}`}
+      >
+        {grower.name}
+      </p>
+    </>
+  )
+  const layout = 'flex w-full flex-col items-center gap-5 md:gap-6'
+
+  if (!href) return <div className={layout}>{card}</div>
+  return (
+    <ResolvedLink link={grower.link as DereferencedLink} className={`${CARD_GROUP} ${layout}`}>
+      {card}
+    </ResolvedLink>
+  )
+}
 
 export default function GrowersGrid({growers}: {growers: Grower[]}) {
   const [shown, setShown] = useState(PAGE_SIZE)
@@ -35,19 +70,7 @@ export default function GrowersGrid({growers}: {growers: Grower[]}) {
               style: {'--reveal-delay': `${(index % PAGE_SIZE) * REVEAL_STEP_MS}ms`} as CSSProperties,
             })}
           >
-            <div className="relative flex h-[375px] w-full flex-col items-center justify-end overflow-clip rounded">
-              <BlockImage
-                image={grower.image}
-                width={1000}
-                sizes="(min-width: 768px) 50vw, 100vw"
-                fill
-                className="absolute inset-0 size-full object-cover"
-              />
-              {grower.tag && <Tag label={grower.tag} rounded={false} className="relative w-full" />}
-            </div>
-            <p className="w-full text-center text-headline-sm leading-[1.2] tracking-normal">
-              {grower.name}
-            </p>
+            <GrowerCard grower={grower} />
           </li>
         ))}
       </ul>

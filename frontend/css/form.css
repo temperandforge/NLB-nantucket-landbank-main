@@ -114,6 +114,28 @@
   .form-icon-field {
     position: relative;
   }
+  /*
+   * Safari lays the value out in an inner box with its own padding and line box, and without
+   * appearance:none it ignores the field's height, leaving the text high and indented. Drop the
+   * native chrome, centre the box and zero the padding. The picker still opens from the indicator.
+   */
+  .form-icon-field input {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+  .form-icon-field input::-webkit-datetime-edit,
+  .form-icon-field input::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+    line-height: inherit;
+  }
+  .form-icon-field input::-webkit-date-and-time-value {
+    margin: 0;
+    min-height: 0;
+    text-align: left;
+  }
   .form-icon-field input::-webkit-calendar-picker-indicator {
     position: absolute;
     inset: 0;
