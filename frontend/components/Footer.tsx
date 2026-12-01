@@ -97,7 +97,7 @@ export default async function Footer() {
       <div className="relative tf-px pt-10 pb-12 md:py-global-margin">
         {/* Four bands stacked with 80px between them: newsletter and social, contact info,
             navigation, then the legal row. */}
-        <div className="flex w-full flex-col gap-20">
+        <div className="flex w-full flex-col gap-20 relative">
           {/* One set of social links: under the signup form on mobile, top-right from md. */}
           <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
             {newsletterHeading ? (
@@ -123,6 +123,11 @@ export default async function Footer() {
             </p>
             <FooterInlineMenu menu={legalMenu} />
           </div>
+        </div>
+        <div className="absolute bottom-2 left-0 text-xs text-muted-foreground text-[0.5rem] tf-px">
+          <a href="https://temperandforge.com" target="_blank" className="text-[#37502f] hover:text-white focus:text-white duration-300 transition-colors">
+            Website by <span translate="no">Temper & Forge</span>
+          </a>
         </div>
       </div>
     </footer>
