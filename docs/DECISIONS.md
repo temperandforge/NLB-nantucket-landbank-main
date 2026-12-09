@@ -2041,3 +2041,37 @@ DECISIONS 27's list by request: a property page has the map and the properties a
 - **`galleryCards()` has no `property` case.** An entry that still points at a property, saved before this,
   is dropped, never shown empty. Studio flags such an entry as invalid until an editor removes it.
 
+
+## 31. Page translation is Google Website Translator behind our own language list
+
+Status: **implemented**; checked in a browser for English and Spanish on the home page. Not checked on the
+map page, on a phone, or in the other languages.
+
+The old site offered 40+ languages through a translate plugin. The goal here is parity with it, not
+localized content, so this is machine translation in the visitor's browser.
+
+- **Our own `<select>`, Google's engine.** `LanguagePicker` (in the footer's legal row) lists each language
+  by its own name. Google's banner and the shift it adds to `<body>` are hidden in `globals.css`.
+- **Choosing a language sets the `googtrans` cookie and reloads.** The page is then translated once, after
+  hydration, rather than Google rewriting the DOM under React mid-session. English clears the cookie.
+- **Nothing loads for an English visitor.** Google's script loads only when the cookie names another
+  language, and then in browser idle time (`requestIdleCallback`), so it never touches first paint.
+- **`translate="no"` on the picker and the map container**, so the picker keeps each language's own name and
+  the map's wrapper is not rewritten.
+- **The list lives in `components/translate/languages.ts`**, codes Google supports. Add or remove an entry
+  there; nothing else restates it.
+
+### Considered and not built
+
+- **Localized content in Sanity** (document-level translation, `app/[locale]/...`). It indexes, and an
+  editor can correct it, but it touches the page parent chain, redirects, sitemap, JSON-LD and every
+  singleton and menu. It is the migration path if parity stops being enough; see
+  [#80](https://github.com/temperandforge/NLB-nantucket-landbank-main/issues/80) for the hreflang side.
+
+### Deferred
+
+- Match the language list to the old site's exact list: [#180](https://github.com/temperandforge/NLB-nantucket-landbank-main/issues/180).
+- Place the picker in the header, as the old site likely did:
+  [#181](https://github.com/temperandforge/NLB-nantucket-landbank-main/issues/181).
+- Machine translation is not indexed by search engines and cannot be corrected by an editor. This is
+  accepted for parity; [#182](https://github.com/temperandforge/NLB-nantucket-landbank-main/issues/182) records the content route.

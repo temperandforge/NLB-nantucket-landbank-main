@@ -1,4 +1,5 @@
 import FooterMenu, {FooterInlineMenu} from '@/components/FooterMenu'
+import LanguagePicker from '@/components/translate/LanguagePicker'
 import NewsletterSignup from '@/components/NewsletterSignup'
 import SocialLinks from '@/components/SocialLinks'
 import AnchorLink from '@/components/ui/AnchorLink'
@@ -121,7 +122,10 @@ export default async function Footer() {
             <p className="font-secondary text-body-base leading-[1.6] opacity-75 text-pretty md:opacity-100">
               Copyright © {new Date().getFullYear()} {organizationName}
             </p>
-            <FooterInlineMenu menu={legalMenu} />
+            <div className="flex flex-col gap-5 md:flex-row md:items-end md:gap-8">
+              <FooterInlineMenu menu={legalMenu} />
+              <LanguagePicker />
+            </div>
           </div>
         </div>
         <div className="absolute bottom-2 left-0 text-xs text-muted-foreground text-[0.5rem] tf-px">
