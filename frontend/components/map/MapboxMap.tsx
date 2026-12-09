@@ -582,5 +582,6 @@ export function MapboxMap({
     }
   }, [projects, boundaries, focusSlug, fitToBoundaries])
 
-  return <div ref={mapContainerRef} className="h-full w-full" />
+  // translate="no": the canvas labels are place names; translating the canvas wrapper only invites DOM rewrites.
+  return <div ref={mapContainerRef} translate="no" className="h-full w-full" />
 }

@@ -92,3 +92,22 @@
 html:has(:target) {
   scroll-behavior: smooth;
 }
+/*
+ * Google Website Translator injects a banner iframe and shifts <body> down to make room. The language
+ * list in the footer replaces that UI, so hide the banner and cancel the shift. The selectors are
+ * Google's own class names, which we do not control.
+ */
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-tooltip,
+.goog-te-balloon-frame {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
